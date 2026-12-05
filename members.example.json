@@ -1,0 +1,8 @@
+{
+  "hosts": {"local": "本机", "box2": "第二台机器"},
+  "members": [
+    {"id": "main", "kind": "claude", "name": "主号", "host": "local", "home": "Max", "context_limit": 1000000},
+    {"id": "spare", "kind": "claude", "name": "副号", "host": "box2", "home": "Pro", "context_limit": 200000},
+    {"id": "codex", "kind": "codex", "name": "Codex", "host": "box2"}
+  ]
+}

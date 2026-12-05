@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工作台 · 几个 AI 在一个窗口里干活，你只管点头</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header class="hero">
+    <p class="eyebrow">SELF-HOSTED · OPEN SOURCE</p>
+    <h1>几个 AI 在一个窗口里干活，<br>你只管点头。</h1>
+    <p class="lede">把你自己的 Claude 账号、Codex 接进来。它们在同一条时间线上写代码、交接、出方案；
+      需要 root 的事出一张红卡片，你看过点「批准」，机器才原样执行。</p>
+  </header>
+
+  <section class="card demo" aria-label="演示">
+    <div class="msg me">帮我把网站的 Caddy 重载一下</div>
+    <div class="msg ai"><b>主号</b> 查过了，配置没问题，需要 root：</div>
+    <div class="root-card" id="rootCard">
+      <div class="rc-head">需要 root 执行 · <b>本机</b></div>
+      <pre>caddy validate --config /etc/caddy/Caddyfile
+systemctl reload caddy</pre>
+      <div class="rc-act"><button type="button" class="ghost" id="reject">不行</button><button type="button" class="primary" id="approve">批准执行</button></div>
+      <div class="rc-st" id="rcSt" hidden></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>你有几个号，就怎么搭</h2>
+    <div class="tabs" role="tablist">
+      <button type="button" class="on" data-combo="one">一个号</button>
+      <button type="button" data-combo="codex">号 + Codex</button>
+      <button type="button" data-combo="two">两个号</button>
+    </div>
+    <div class="card combo" id="combo"></div>
+  </section>
+
+  <section class="grid">
+    <div class="card feat"><b>过程折叠</b><p>思考和工具步骤收进「过程」，正文只留结论。</p></div>
+    <div class="card feat"><b>⏸ 随时暂停</b><p>发错了就停，已经做完的留着。</p></div>
+    <div class="card feat"><b>图片一摞</b><p>好几张截图叠成一摞，左右滑。</p></div>
+    <div class="card feat"><b>一键部署</b><p>改完了在首页点一下就装上。</p></div>
+  </section>
+
+  <footer>自托管 · 数据只在你的机器上 · 令牌永远不进聊天</footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

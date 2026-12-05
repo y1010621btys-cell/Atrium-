@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>工作台</title>
+  <link rel="stylesheet" href="/workbench/workbench.css?v=36">
+  <script>try{if(localStorage.getItem('xw:night')==='1'||localStorage.getItem('xw:night')==='"1"')document.documentElement.classList.add('night')}catch(e){}</script>
+</head>
+<body>
+<main class="app" id="app">
+  <header class="topbar">
+    <button class="round" id="backBtn" aria-label="返回">‹</button>
+    <div class="brand"><h1>工作台</h1><p>PROJECTS · WINDOWS · ARTIFACTS</p></div>
+    <button class="round hs-open" id="searchBtn" aria-label="查找聊天记录"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button><button class="round reload" id="reloadBtn" aria-label="刷新">↻</button><button class="control" id="controlBtn"><i class="status-dot"></i><span id="controlName">双号</span></button>
+  </header>
+  <button class="deploy-bar" id="deployBar" hidden></button><section id="homeView">
+    <article class="glass project-card">
+      <div class="eyebrow">CURRENT PROJECT · 当前项目</div>
+      <button class="project-head" id="projectPicker"><span class="project-icon" id="projectIcon">＋</span><span class="project-copy"><b id="projectName">建立第一个项目</b><small id="projectMeta">仓库或文件项目</small></span><span class="chev">⌄</span></button>
+      <select id="projectSelect" class="select project-select" aria-label="当前项目"></select>
+      <div class="action-row"><button class="soft-btn" id="newProjectBtn">＋ 新项目</button><button class="soft-btn" id="projectEditBtn">项目设置</button><button class="soft-btn" id="filesBtn">项目文件</button><button class="soft-btn" id="gitBtn">Git 状态</button><button class="soft-btn" id="notesBtn">项目须知</button><button class="soft-btn" id="archiveProjectBtn">收起项目</button></div>
+    </article>
+    <article class="glass runtime-card">
+      <div class="eyebrow">RUNTIME · 这次让谁怎么做</div>
+      <div class="config-grid">
+        <label><span>ACCOUNT</span><select class="select" id="accountSelect"></select></label>
+        <label><span>MODEL</span><select class="select" id="modelSelect">
+          <option value="claude-opus-5-5">O5.5 · Claude Opus 5.5</option>
+          <option value="claude-opus-4-8">O4.8 · Claude Opus 4.8</option>
+          <option value="claude-opus-4-7">O4.7 · Claude Opus 4.7</option>
+          <option value="claude-opus-4-6" selected>O4.6 · Claude Opus 4.6</option>
+        </select></label>
+        <label><span>THINKING</span><select class="select" id="effortSelect"><option value="max">最高</option><option value="xhigh">超高</option><option value="high" selected>高</option><option value="medium">中</option><option value="low">低</option></select></label>
+        <label><span>PROFILE</span><select class="select" id="profileSelect"></select></label>
+      </div>
+      <button class="inline-link" id="newProfileBtn">管理 Profile（看/改提示词 · 新建 · 删除）</button>
+    </article>
+    <article class="glass compose-card">
+      <div class="eyebrow">NEW WINDOW · 开一个工作窗口</div>
+      <textarea id="newTask" placeholder="说说要做什么…"></textarea>
+      <div class="file-chips" id="newFileChips"></div>
+      <div class="compose-foot"><button class="attach" data-file-target="new" aria-label="添加文件">＋</button><span class="file-hint" id="newFileHint">单文件最大 200 MB</span><button class="primary" id="startBtn">开始工作</button></div>
+    </article>
+    <div class="section-title"><span>项目窗口</span><small>会一直留在这里</small></div>
+    <section class="session-list" id="sessionList"></section>
+  </section>
+  <section id="chatView" hidden>
+    <article class="glass chat-head"><button class="mini-back" id="chatBack">‹</button><div><b id="chatTitle" title="点顶栏回到第一条 · 长按标题改名">工作窗口</b><small id="chatMeta"></small></div><button class="soft-icon hs-open" id="chatSearch" aria-label="查找聊天记录"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></button><button class="soft-icon" id="chatFiles">⌘</button></article>
+    <div class="handoff-note" id="handoffNote" hidden>已切换账号 · 将只发送交接摘要与缺失片段，不迁移原始会话</div>
+    <section class="messages" id="messages"></section>
+    <article class="chat-compose"><div class="file-chips" id="chatFileChips"></div><div class="chanline"><span class="g"></span><span class="t" id="streamStatus">准备好了</span></div><div class="composer"><button class="attach round-btn" data-file-target="chat" aria-label="添加文件">＋</button><div class="box"><div class="mention-pop" id="mentionPop" hidden></div><textarea id="chatInput" rows="1" placeholder="继续交代这项工作……（开头打 @ 可以直接叫 Codex / 号B）"></textarea></div><button class="sendbtn" id="sendBtn" aria-label="发送 / 暂停"><svg class="ico-send" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg><svg class="ico-stop" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="4" width="4.5" height="16" rx="1.4"/><rect x="14.5" y="4" width="4.5" height="16" rx="1.4"/></svg></button></div></article>
+  </section>
+</main>
+<input id="fileInput" type="file" multiple hidden>
+<div class="veil" id="controlVeil"><aside class="side-panel"><div class="panel-head"><div><h2>双号控制</h2><p>手动选择 · 不自动切换</p></div><button class="close" data-close="controlVeil">关闭 ×</button></div><section class="glass"><div class="eyebrow">WHO WORKS · 当前出口</div><div id="accountCards"></div></section><section class="glass boundary"><div class="eyebrow">SHARED CONTEXT · 共同边界</div><b>共享时间线，不共享身份</b><p>项目文件、交接摘要和明确选择的 Profile 可以交接；OAuth、HOME、Claude 原生 session、JSONL 与私有日志永远留在各自 VPS。</p></section><section class="glass collaboration"><div class="eyebrow">COLLABORATION · 跨站协作</div><button id="codexBtn">整理一份给 Codex 的任务</button><p>先在这里生成可检查的脱敏草稿；你明确批准并接好官方入口前，它不会被投递。</p></section><div class="panel-links" id="customLinks" hidden></div></aside></div>
+<div class="veil" id="projectVeil"><aside class="modal-panel small-panel"><div class="panel-head"><div><h2 id="projectVeilTitle">新项目</h2><p id="projectVeilSub">公司项目、主站 Debug 都可以分开</p></div><button class="close" data-close="projectVeil">关闭 ×</button></div><form id="projectForm" class="form-card glass"><label>项目名<input name="name" maxlength="80" required placeholder="例如：主站前端"></label><label>GitHub 仓库（可不填）<input name="git_remote" placeholder="https://github.com/owner/repo.git"></label><label>分支<input name="branch" value="main"></label><p class="file-hint" id="projectEditHint" hidden>已经拉下来的仓库不会自动换成新地址或新分支。改了的话，在窗口里跟号说一声「切到新的仓库/分支」就行。</p><button class="primary wide" type="submit" id="projectSubmit">建立项目</button></form></aside></div>
+<div class="veil" id="profileVeil"><aside class="modal-panel small-panel"><div class="panel-head"><div><h2>Profile</h2><p>工作语气与偏好 · 改了以后下一轮就用新的</p></div><button class="close" data-close="profileVeil">关闭 ×</button></div><div class="profile-list" id="profileList"></div><form id="profileForm" class="form-card glass"><div class="eyebrow" id="profileFormTitle">新建 PROFILE</div><label>名字<input name="name" maxlength="40" required placeholder="例如：公司报告"></label><label>说明（提示词）<textarea name="prompt" maxlength="12000" placeholder="希望他怎么工作、怎样表达、要遵守哪些项目习惯……留空 = 没有额外说明"></textarea></label><p class="profile-hint">改了正在用的 Profile，那个窗口下一轮会慢一点（要重新读一遍）。</p><div class="compose-foot"><button type="button" class="soft-btn" id="profileReset" hidden>恢复默认</button><button type="button" class="soft-btn" id="profileCancel" hidden>不改了</button><span class="file-hint"></span><button class="primary" type="submit" id="profileSave">保存</button></div></form></aside></div>
+<div class="veil" id="filesVeil"><aside class="modal-panel"><div class="panel-head"><div><h2>项目文件</h2><p id="filesProjectName">当前项目</p></div><button class="close" data-close="filesVeil">关闭 ×</button></div><button class="upload-zone glass" data-file-target="drawer">＋ 上传图片或文件<small>单文件最大 200 MB · 项目内所有窗口可用</small></button><div class="section-title"><span>已上传</span><button class="manage-btn" id="filesManage">整理</button></div><div class="drawer-files" id="drawerFiles"></div></aside></div>
+<div class="veil" id="statusVeil"><aside class="modal-panel"><div class="panel-head"><div><h2>项目状态</h2><p id="statusAccount">所选账号的施工空间</p></div><button class="close" data-close="statusVeil">关闭 ×</button></div><section class="glass status-block"><div class="eyebrow">GIT STATUS · 改动</div><pre id="gitStatus">读取中…</pre></section><div class="section-title"><span>最近文件</span><small>点文件预览 · <button class="manage-btn" id="artifactManage">整理</button></small></div><div class="drawer-files" id="artifactFiles"></div></aside></div>
+<div class="veil" id="codexVeil"><aside class="modal-panel small-panel"><div class="panel-head"><div><h2>交给 Codex</h2><p>先审阅任务包 · 暂不自动投递</p></div><button class="close" data-close="codexVeil">关闭 ×</button></div><form id="codexForm" class="form-card glass"><label>要 Codex 协助什么<textarea id="codexObjective" name="objective" maxlength="4000" required placeholder="例如：检查两台 VPS 的部署边界，并给出可回滚方案"></textarea></label><div class="approval-note"><b>本次权限：L1 项目施工</b><p>不会附带 OAuth、HOME、原始会话或私人聊天；部署、重启、跨 VPS 写入仍需另行确认。</p></div><button id="codexSave" class="primary wide" type="submit">生成脱敏草稿</button><div id="codexReview" class="approval-note" hidden><b>审阅任务内容</b><p id="codexPreview" style="white-space:pre-wrap;overflow-wrap:anywhere"></p><p>草稿仅包含上方显示的任务说明，未附窗口历史或项目文件。</p><button id="codexApprove" class="primary wide" type="button">确认草稿</button><button id="codexDispatch" type="button" class="primary wide" hidden>投递给 Codex（只读）</button></div><small class="adapter-note">请先确认脱敏内容，再手动投递。执行端离线时，草稿会保存在主站。</small></form></aside></div>
+<div class="veil" id="notesVeil"><aside class="modal-panel small-panel"><div class="panel-head"><div><h2>项目须知</h2><p id="notesMeta">雷点、偏好、约定 · 号A号B干活前都会先读</p></div><button class="close" data-close="notesVeil">关闭 ×</button></div><section class="form-card glass"><div id="notesView" class="bubble assistant md notes-view"></div><textarea id="notesText" hidden placeholder="比如：审核雷点、写法偏好、用户说过不可以的点……号在干活时听到新的，也会自动更新到这里。"></textarea><div class="compose-foot"><span class="file-hint" id="notesHint"></span><button class="soft-btn" id="notesEdit">编辑</button><button class="primary" id="notesSave" hidden>保存</button></div></section></aside></div><div class="veil" id="previewVeil"><aside class="modal-panel preview-panel"><div class="panel-head"><div style="min-width:0"><h2 id="pvTitle">预览</h2><p id="pvMeta"></p></div><div class="pv-acts"><button class="manage-btn" id="pvToggle" hidden>看源码</button><a class="manage-btn" id="pvDownload" href="#">下载</a><button class="close" data-close="previewVeil">关闭 ×</button></div></div><div id="pvBody" class="pv-body"></div></aside></div><div class="veil" id="deployVeil"><aside class="modal-panel small-panel"><div class="panel-head"><div><h2>部署更新</h2><p id="deployMeta">把仓库里新的工作台代码装到测试站</p></div><button class="close" data-close="deployVeil">关闭 ×</button></div><section class="glass"><div class="eyebrow">这次会装上的改动</div><div id="deployList" class="deploy-list"></div></section><pre id="deployLog" class="deploy-log" hidden></pre><div class="compose-foot"><span class="file-hint" id="deployHint">部署时测试站会断几秒，页面会自己等它装好</span><button class="primary" id="deployGo">部署</button></div></aside></div><div class="hist-search" id="histSearch" hidden><div class="hs-panel"><div class="hs-head"><label class="hs-box"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg><input id="hsQ" type="search" enterkeyhint="search" maxlength="100" placeholder="搜聊天记录" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><button class="hs-clear" id="hsClear" aria-label="清空" hidden>×</button></label><button class="hs-cancel" id="hsCancel">取消</button></div><div class="hs-scope" id="hsScope"></div><div class="hs-body" id="hsBody"></div></div></div><div class="toast" id="toast"></div>
+<script src="/workbench/workbench.js?v=46"></script>
+</body>
+</html>
